@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alimentos Prisma · Crema de Pistacho Blinky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poetsen+One&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rojo: #E84C33;
+    --rojo-osc: #C23A23;
+    --rojo-suave: #FDECE8;
+    --amarillo: #E8DC27;
+    --marron: #372513;
+    --tinta: #2A221C;
+    --gris-txt: #6E6862;
+    --gris: #9A948C;
+    --fondo: #F7F5F2;
+    --card: #FFFFFF;
+    --linea: #E7E1D9;
+    --ok: #2F7D4F;
+    --ok-suave: #E6F2EA;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--tinta);
+    line-height: 1.52;
+    -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .num { font-variant-numeric: tabular-nums; }
+
+  .page {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    background: var(--fondo);
+    border-top: 4px solid var(--rojo);
+    padding: 24px 20px 32px;
+  }
+
+  /* MASTHEAD */
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--linea);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  .brand-txt {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--marron);
+    line-height: 1.15;
+  }
+  .brand-sub {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gris-txt);
+    letter-spacing: .9px;
+    text-transform: uppercase;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 24px 0 20px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ok);
+    margin-bottom: 8px;
+  }
+  .hero h1 {
+    font-family: "Poetsen One", "Source Sans 3", sans-serif;
+    font-weight: 400;
+    font-size: 31px;
+    line-height: 1.1;
+    color: var(--marron);
+    margin-bottom: 10px;
+  }
+  .hero h1 span { color: var(--rojo); }
+  .lead {
+    font-size: 15px;
+    color: var(--gris-txt);
+    max-width: 560px;
+  }
+  .lead b { color: var(--tinta); font-weight: 600; }
+
+  /* PLAN DE AJUSTE CON PRECIOS 1KG Y 3KG */
+  .plan {
+    background: var(--card);
+    border: 1px solid var(--linea);
+    border-left: 3.5px solid var(--ok);
+    border-radius: 14px;
+    padding: 18px 18px 16px;
+    margin-bottom: 24px;
+  }
+  .kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--gris);
+    margin-bottom: 8px;
+  }
+  .plan .kicker { color: var(--ok); }
+  .plan p {
+    font-size: 14px;
+    color: var(--gris-txt);
+    margin-bottom: 14px;
+  }
+  .plan p b { color: var(--tinta); font-weight: 600; }
+
+  .price-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .pcard {
+    background: var(--fondo);
+    border-radius: 11px;
+    padding: 12px 14px;
+  }
+  .pcard-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .pcard-title {
+    font-family: "Poetsen One", "Source Sans 3", sans-serif;
+    font-size: 15px;
+    color: var(--marron);
+  }
+  .pcard-pct {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ok);
+    background: var(--ok-suave);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .pcard-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .pstep {
+    background: var(--card);
+    border: 1px solid var(--linea);
+    border-radius: 8px;
+    padding: 8px 6px;
+    text-align: center;
+  }
+  .pstep.final {
+    border-color: #BBDAC5;
+    background: #F3FAF5;
+  }
+  .pstep-l {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .3px;
+    color: var(--gris-txt);
+    margin-bottom: 2px;
+  }
+  .pstep-v {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--marron);
+  }
+  .pstep-s {
+    font-size: 10px;
+    color: var(--gris-txt);
+    margin-top: 1px;
+  }
+  .pstep.old .pstep-v {
+    color: var(--gris);
+    font-weight: 600;
+  }
+  .pstep.final .pstep-v {
+    color: var(--ok);
+  }
+  .pstep.final .pstep-l {
+    color: var(--ok);
+  }
+  .plan-note {
+    font-size: 12px;
+    color: var(--gris-txt);
+    margin-top: 10px;
+  }
+
+  /* SECCIONES */
+  .sec {
+    padding: 22px 0;
+    border-top: 1px solid var(--linea);
+  }
+
+  .sec-intro-title {
+    font-family: "Poetsen One", "Source Sans 3", sans-serif;
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.18;
+    color: var(--marron);
+    margin-bottom: 16px;
+  }
+
+  /* COMPARATIVA MUNDIAL DE % DE PISTACHO */
+  .bench-intro {
+    font-size: 14px;
+    color: var(--gris-txt);
+    margin-bottom: 14px;
+  }
+  .bench-intro b { color: var(--tinta); font-weight: 600; }
+  .bars {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .brow-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 4px;
+    font-size: 13px;
+  }
+  .bname {
+    color: var(--gris-txt);
+    font-weight: 600;
+  }
+  .bname small {
+    font-weight: 400;
+    color: var(--gris);
+    margin-left: 4px;
+  }
+  .bpct {
+    font-weight: 700;
+    color: var(--gris-txt);
+    flex-shrink: 0;
+  }
+  .brow.me .bname {
+    color: var(--marron);
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .brow.me .bpct {
+    color: var(--ok);
+    font-size: 15px;
+  }
+  .track {
+    width: 100%;
+    height: 9px;
+    background: #EAE5DD;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .brow.me .track { height: 11px; }
+  .fill {
+    height: 100%;
+    border-radius: 999px;
+    background: #C5BEB4;
+  }
+  .brow.me .fill {
+    background: var(--ok);
+  }
+
+  /* INGREDIENTES */
+  .ing-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 12px;
+  }
+  .ing {
+    padding-top: 12px;
+    border-top: 2px solid var(--ok);
+  }
+  .ing.sun { border-top-color: var(--amarillo); }
+  .ing-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: var(--gris-txt);
+    margin-bottom: 4px;
+  }
+  .ing h2 {
+    font-family: "Poetsen One", "Source Sans 3", sans-serif;
+    font-weight: 400;
+    font-size: 19px;
+    color: var(--marron);
+    margin-bottom: 6px;
+  }
+  .ing-hl {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ok);
+    background: var(--ok-suave);
+    border: 1px solid #CCE3D3;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .ing p {
+    font-size: 14px;
+    color: var(--gris-txt);
+  }
+  .ing p b { color: var(--tinta); font-weight: 600; }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .tag {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--marron);
+    background: var(--card);
+    border: 1px solid var(--linea);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .tag.ok {
+    background: var(--ok-suave);
+    border-color: #CCE3D3;
+    color: var(--ok);
+  }
+
+  /* ESTÁNDARES */
+  .std-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .std {
+    background: var(--card);
+    border: 1px solid var(--linea);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .std h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--marron);
+    margin-bottom: 4px;
+  }
+  .std p {
+    font-size: 13.5px;
+    color: var(--gris-txt);
+    line-height: 1.48;
+  }
+  .nota-env {
+    font-size: 12.5px;
+    color: var(--gris-txt);
+    margin-top: 14px;
+  }
+
+  /* FOOTER */
+  .foot {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--linea);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--gris-txt);
+  }
+  .foot b { color: var(--marron); }
+  .btn-pdf {
+    background: none;
+    border: 1px solid var(--linea);
+    color: var(--gris-txt);
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-pdf:hover { border-color: var(--marron); color: var(--marron); }
+
+  /* DESKTOP & PRINT */
+  @media (min-width: 640px) {
+    body { background: #E6E1DA; padding: 24px 16px; }
+    .page {
+      padding: 36px 46px 32px;
+      border-radius: 10px;
+      box-shadow: 0 16px 44px rgba(42,34,28,.12);
+    }
+    .hero h1 { font-size: 37px; }
+    .price-cards { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .ing-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+    .std-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+  }
+
+  @media print {
+    @page { size: letter; margin: 0; }
+    body { background: var(--fondo); padding: 0; }
+    .btn-pdf { display: none !important; }
+    .page {
+      max-width: none;
+      width: 8.5in;
+      min-height: 11in;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 32px 44px 28px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="top">
+    <div class="brand">
+      <img src="data:image/png;base64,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" alt="Alimentos Prisma">
+      <div class="brand-txt">Alimentos Prisma</div>
+    </div>
+    <div class="brand-sub">Línea Blinky</div>
+  </div>
+
+  <header class="hero">
+    <div class="eyebrow">Origen · Pureza · Sin azúcar añadida</div>
+    <h1>Crema de Pistacho <span>Blinky</span></h1>
+    <p class="lead">
+      Elaborada con materias primas de primera categoría mundial y sin rellenos, pensada para ofrecer sabor auténtico a pistacho real en cada preparación.
+    </p>
+  </header>
+
+  <section class="plan">
+    <div class="kicker">Actualización gradual de precios (1 kg y 3 kg)</div>
+    <p>
+      Debido al aumento y la escasez de nuestras materias primas en origen, necesitamos actualizar el precio de la Crema de Pistacho. Para que puedas adaptar tus precios con calma y sin golpes, lo aplicaremos en <b>dos pasos iguales</b> (la mitad primero y la otra mitad después):
+    </p>
+    <div class="price-cards">
+      <div class="pcard">
+        <div class="pcard-head">
+          <span class="pcard-title">Presentación 1 kg</span>
+          <span class="pcard-pct num">Ajuste total +13,6%</span>
+        </div>
+        <div class="pcard-steps">
+          <div class="pstep old">
+            <div class="pstep-l">Hoy</div>
+            <div class="pstep-v num">$62,50</div>
+            <div class="pstep-s">Actual</div>
+          </div>
+          <div class="pstep">
+            <div class="pstep-l">Próximo pedido</div>
+            <div class="pstep-v num">$66,75</div>
+            <div class="pstep-s num">50% del ajuste</div>
+          </div>
+          <div class="pstep final">
+            <div class="pstep-l">Siguiente</div>
+            <div class="pstep-v num">$71,00</div>
+            <div class="pstep-s">Precio final</div>
+          </div>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="pcard-head">
+          <span class="pcard-title">Presentación 3 kg</span>
+          <span class="pcard-pct num">Ajuste total +12,9%</span>
+        </div>
+        <div class="pcard-steps">
+          <div class="pstep old">
+            <div class="pstep-l">Hoy</div>
+            <div class="pstep-v num">$186,00</div>
+            <div class="pstep-s">Actual</div>
+          </div>
+          <div class="pstep">
+            <div class="pstep-l">Próximo pedido</div>
+            <div class="pstep-v num">$198,00</div>
+            <div class="pstep-s num">50% del ajuste</div>
+          </div>
+          <div class="pstep final">
+            <div class="pstep-l">Siguiente</div>
+            <div class="pstep-v num">$210,00</div>
+            <div class="pstep-s">Precio final</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="plan-note">
+      El plan es que en tu próximo pedido pagues solo la mitad del aumento y luego en el siguiente ya manejemos el precio definitivo.<br><br>
+      Mantenemos nuestros precios a tasa BCV y seguimos descontando tus envases con tapa al devolverlos ($0,50 en 1 kg y $1,50 en 3 kg).
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="sec-intro-title">Conoce más de nuestra Crema de Pistacho</h2>
+    <div class="kicker">Concentración de pistacho frente a referentes internacionales</div>
+    <p class="bench-intro">
+      Con <b>66% de pistacho puro</b>, nuestra crema supera ampliamente el porcentaje de fruto seco de las principales marcas gourmet italianas e importadas del mercado mundial.
+    </p>
+    <div class="bars">
+      <div class="brow me">
+        <div class="brow-top">
+          <span class="bname">Blinky <small>Alimentos Prisma · Sin azúcar añadida</small></span>
+          <span class="bpct num">66%</span>
+        </div>
+        <div class="track"><div class="fill" style="width:66%"></div></div>
+      </div>
+      <div class="brow">
+        <div class="brow-top">
+          <span class="bname">Pistì <small>Bronte, Italia</small></span>
+          <span class="bpct num">45%</span>
+        </div>
+        <div class="track"><div class="fill" style="width:45%"></div></div>
+      </div>
+      <div class="brow">
+        <div class="brow-top">
+          <span class="bname">Bacco La Favolosa <small>Sicilia, Italia</small></span>
+          <span class="bpct num">40%</span>
+        </div>
+        <div class="track"><div class="fill" style="width:40%"></div></div>
+      </div>
+      <div class="brow">
+        <div class="brow-top">
+          <span class="bname">Gusto Etna <small>Sicilia, Italia</small></span>
+          <span class="bpct num">35%</span>
+        </div>
+        <div class="track"><div class="fill" style="width:35%"></div></div>
+      </div>
+      <div class="brow">
+        <div class="brow-top">
+          <span class="bname">Scyavuru Gourmet <small>Italia</small></span>
+          <span class="bpct num">25%</span>
+        </div>
+        <div class="track"><div class="fill" style="width:25%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="kicker">Ingredientes de origen</div>
+    <div class="ing-grid">
+      <div class="ing">
+        <div class="ing-tag">Terra Bella, California · Sellado al vacío</div>
+        <h2>Pistacho Setton Farms</h2>
+        <p>
+          Reconocido como <b>estándar mundial en calibre, frescura y control sanitario</b>. Cultivado en el Valle de San Joaquín por uno de los principales productores integrados de EE. UU., procesado dentro de las <b>primeras 24 horas tras la cosecha</b> y recibido en cajas con <b>bolsas selladas al vacío</b> que resguardan sus aceites naturales y color verde auténtico.
+        </p>
+      </div>
+      <div class="ing sun">
+        <div class="ing-tag">Venezuela · Etiqueta Amarilla · Monk Fruit</div>
+        <h2>Chocolate Blanco SUN</h2>
+        <p>
+          Elaborado con <b>cacao criollo Porcelana</b> del Sur del Lago, reconocido como <b>estándar mundial de cacao fino de aroma</b> por su pureza y escasez. Endulzado únicamente con <b>monk fruit</b>, aporta cremosidad limpia y equilibrada, libre de azúcar refinada, lácteos, gluten y soya.
+        </p>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag ok">Sin azúcar añadida (Monk Fruit)</span>
+      <span class="tag">Sin aceite de palma</span>
+      <span class="tag">Sin lácteos ni colorantes</span>
+      <span class="tag">2 años de vida útil</span>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-bottom: 6px;">
+    <div class="kicker">Procesos y estándares de calidad</div>
+    <div class="std-grid">
+      <div class="std">
+        <h3>Manufactura controlada</h3>
+        <p>
+          Trabajamos bajo procesos técnicos estrictos y estándares de calidad muy elevados en cada lote, cuidando temperatura, molienda fina y homogeneidad para lograr una textura sedosa y constante.
+        </p>
+      </div>
+      <div class="std">
+        <h3>Conservación y trazabilidad</h3>
+        <p>
+          Cada envase cuenta con <b>liner de sellado hermético</b>, identificación de lote y <b>2 años de vida útil</b> a temperatura ambiente, preservando intactos el aroma y la intensidad del pistacho.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div><b>Alimentos Prisma</b> · alimentosprismave@gmail.com</div>
+    <button class="btn-pdf" onclick="window.print()">Guardar PDF</button>
+  </footer>
+</div>
+
+</body>
+</html>
